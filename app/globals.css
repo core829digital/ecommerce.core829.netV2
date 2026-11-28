@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+/*
+ * Design system CORE829, trascritto dal foglio di stile di core829.net:
+ * stessi token, stessi componenti (.btn, .card-lift, .kicker, .tech-label,
+ * .container-core829, .marquee-track) e stessa tipografia.
+ */
+
+:root {
+  --core-background: #f8f8f8;
+  --core-foreground: #141416;
+  --core-foreground-muted: #58585d;
+  --core-accent: #ff2743;
+  --core-accent-hover: #d31b37;
+  --core-accent-text: #d31b37;
+  --core-border: #e2e2e4;
+  --core-surface: #efeff0;
+  --core-paper: #f8f8f8;
+  --core-ink: #141416;
+  --core-ink-soft: #1d1d20;
+  --core-on-ink: #f8f8f8;
+  --core-on-ink-muted: #a8a8ad;
+  --core-shadow-soft: 0 1px 2px rgba(20, 20, 22, 0.04), 0 8px 24px -12px rgba(20, 20, 22, 0.12);
+  --core-shadow-lift: 0 2px 4px rgba(20, 20, 22, 0.05), 0 18px 40px -16px rgba(20, 20, 22, 0.2);
+  --core-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+/* Variante scura (header sopra la hero), come .nav-root[data-dark] di core829.net */
+[data-dark] {
+  --core-background: #141416;
+  --core-foreground: #f8f8f8;
+  --core-foreground-muted: #a8a8ad;
+  --core-border: rgb(248 248 248 / 0.16);
+  --core-surface: #1d1d20;
+  --core-accent-hover: #ff5b72;
+  --core-accent-text: #ff5b72;
+}
+
+@theme inline {
+  --color-background: var(--core-background);
+  --color-foreground: var(--core-foreground);
+  --color-foreground-muted: var(--core-foreground-muted);
+  --color-accent: var(--core-accent);
+  --color-accent-hover: var(--core-accent-hover);
+  --color-accent-text: var(--core-accent-text);
+  --color-border: var(--core-border);
+  --color-surface: var(--core-surface);
+  --color-paper: var(--core-paper);
+  --color-ink: var(--core-ink);
+  --color-ink-soft: var(--core-ink-soft);
+  --color-on-ink: var(--core-on-ink);
+  --color-on-ink-muted: var(--core-on-ink-muted);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  --shadow-soft: var(--core-shadow-soft);
+  --shadow-lift: var(--core-shadow-lift);
+  --ease-out-expo: var(--core-ease-out-expo);
+}
+
+@layer base {
+  /* ───────── Base ───────── */
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (min-width: 1800px) { html { font-size: 17px; } }
+  @media (min-width: 2300px) { html { font-size: 20px; } }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--core-background);
+    color: var(--core-foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    text-wrap: balance;
+  }
+  ::selection {
+    background-color: var(--core-accent);
+    color: var(--core-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--core-accent);
+    outline-offset: 3px;
+  }
+  canvas, iframe, img, svg, video { max-width: 100%; }
+}
+
+@layer components {
+  /* ───────── Layout e tipografia ───────── */
+  .container-core829 {
+    width: 100%;
+    padding-inline: clamp(1.25rem, 0.5rem + 3.6vw, 7rem);
+  }
+  .font-display { font-family: var(--font-display), system-ui, sans-serif; }
+
+  .kicker,
+  .tech-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+  }
+  .kicker {
+    letter-spacing: 0.18em;
+    color: var(--core-accent-text);
+  }
+  .tech-label {
+    letter-spacing: 0.2em;
+    color: var(--core-foreground-muted);
+  }
+  .text-section-title {
+    font-size: clamp(1.4rem, min(1rem + 2.4vw, 5.4svh), 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .text-display-sm {
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  /* ───────── Pulsanti (.btn di core829.net) ───────── */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 2.75rem;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding-inline: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    backdrop-filter: blur(16px) saturate(170%);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  .btn:hover { background-color: var(--btn-bg-hover); color: var(--btn-fg-hover, var(--btn-fg)); }
+  .btn:active { background-color: var(--btn-bg-active); }
+  .btn:disabled,
+  .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+
+  .btn-primary {
+    --btn-bg: var(--core-accent);
+    --btn-bg-hover: var(--core-ink);
+    --btn-bg-active: #2c2c30;
+    --btn-fg: var(--core-ink);
+    --btn-fg-hover: var(--core-paper);
+    --btn-border: var(--core-accent);
+  }
+  .btn-secondary {
+    --btn-bg: var(--core-paper);
+    --btn-bg-hover: var(--core-ink);
+    --btn-bg-active: #2c2c30;
+    --btn-fg: var(--core-foreground);
+    --btn-fg-hover: var(--core-paper);
+    --btn-border: rgb(20 20 22 / 0.28);
+  }
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-bg-hover: rgb(20 20 22 / 0.07);
+    --btn-bg-active: rgb(20 20 22 / 0.12);
+    --btn-fg: var(--core-foreground);
+    --btn-fg-hover: var(--core-accent-hover);
+    --btn-border: transparent;
+    backdrop-filter: none;
+  }
+  /* su sfondo scuro */
+  .btn-on-dark.btn-primary {
+    --btn-bg: var(--core-paper);
+    --btn-bg-hover: var(--core-ink);
+    --btn-fg: var(--core-ink);
+    --btn-fg-hover: var(--core-paper);
+    --btn-border: var(--core-paper);
+  }
+  [data-dark] .btn-secondary {
+    --btn-bg: transparent;
+    --btn-bg-hover: var(--core-paper);
+    --btn-bg-active: #e2e2e4;
+    --btn-fg: var(--core-paper);
+    --btn-fg-hover: var(--core-ink);
+    --btn-border: rgb(248 248 248 / 0.7);
+  }
+  [data-dark] .btn-ghost {
+    --btn-bg-hover: rgb(248 248 248 / 0.14);
+    --btn-bg-active: rgb(248 248 248 / 0.22);
+  }
+
+  /* ───────── Card (.card-lift di core829.net) ───────── */
+  .card-lift {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    transition: transform 0.3s var(--core-ease-out-expo), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-lift::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--core-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--core-ease-out-expo);
+    pointer-events: none;
+  }
+  .card-lift:hover,
+  .card-lift:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--core-accent);
+    box-shadow: var(--core-shadow-lift);
+  }
+  .card-lift:hover::before,
+  .card-lift:focus-visible::before { transform: scaleX(1); }
+
+  /* ───────── Barra di navigazione (.glass-bar di core829.net) ───────── */
+  .glass-bar {
+    border: 1px solid var(--core-border);
+    background-color: rgb(248 248 248 / 0.92);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 10px 28px -16px rgb(20 20 22 / 0.35);
+    transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  [data-dark] .glass-bar {
+    background-color: rgb(20 20 22 / 0.55);
+    border-color: rgb(248 248 248 / 0.2);
+    box-shadow: 0 10px 28px -16px rgb(0 0 0 / 0.6);
+  }
+
+  /* ───────── Nastro loghi ───────── */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: core829-marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-track-reverse { animation-direction: reverse; }
+  @keyframes core829-marquee {
+    from { transform: translateZ(0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation-play-state: paused; }
+  .card-lift, .card-lift::before { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .btn, .glass-bar { backdrop-filter: none; }
+  .glass-bar { background-color: var(--core-background); }
+}
